@@ -42,6 +42,7 @@ import {
   FileType,
   ShieldCheck,
   MonitorSmartphone,
+  Tags,
 } from 'lucide-react';
 
 export interface ToolMeta extends ToolInfo {
@@ -221,6 +222,10 @@ const visuals: Record<string, Pick<ToolMeta, 'icon' | 'Component' | 'preload'>> 
   'user-agent': {
     icon: <MonitorSmartphone size={22} strokeWidth={1.5} color="var(--ink)" />,
     ...lazyTool(() => import('./user-agent/UserAgentTool')),
+  },
+  'seo-meta': {
+    icon: <Tags size={22} strokeWidth={1.5} color="var(--ink)" />,
+    ...lazyTool(() => import('./seo-meta/SeoMetaTool')),
   },
 };
 

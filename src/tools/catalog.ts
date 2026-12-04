@@ -469,4 +469,15 @@ export const catalog: ToolInfo[] = [
     keywords: ['user agent', 'user-agent', 'browser', 'os', 'device', 'bot', 'client hints'],
     replaces: 'whatismybrowser.com',
   },
+  {
+    slug: 'seo-meta',
+    wide: true,
+    title: 'SEO Meta Generator',
+    short: 'Meta tags, robots.txt, sitemap',
+    description: 'Generate HTML meta and Open Graph tags, a robots.txt from common presets, and a basic sitemap.xml from a list of URLs.',
+    category: 'developers',
+    audience: ['developers', 'designers'],
+    keywords: ['seo', 'meta', 'open graph', 'twitter', 'robots', 'sitemap', 'og tags'],
+    replaces: 'SEO meta tag generator sites',
+  },
 ];

@@ -1,8 +1,8 @@
 # Toolglass code map
 
-Mapped at commit: `e3077a3` (Docker files added on `feat/docker`, 2026-11-10). Before that: `a2bd9e2` (v1.2.0 release, 2026-11-10; v1.2 files were mapped on the branch). Earlier note: `511327b` plus branch `test/138-timestamp-json-to-ts` (2026-10-26). Sections not touched by that branch were last checked at `6811fb6`. Timestamp and JSON-to-TS sections updated at `41d6999` (#196, 2026-10-31).
+Mapped at commit: `9b56c6a` (before `feat/seo-meta-186`, 2026-12-04). Before that: `e3077a3` (Docker files added on `feat/docker`, 2026-11-10). Earlier: `a2bd9e2` (v1.2.0 release, 2026-11-10).
 
-Check for drift before trusting this file: `git diff --stat c7cd085..HEAD -- src`
+Check for drift before trusting this file: `git diff --stat 9b56c6a..HEAD -- src`
 
 Numbers in parentheses are line counts. Use them to judge read cost.
 
@@ -158,6 +158,7 @@ Catalog: `catalog.ts` exports `CategoryId`, `Audience`, `CATEGORIES`, `AUDIENCES
 | `subnet` | `subnet/SubnetTool.tsx` | `subnet.ts`: `subnet`, `fmtV6` (RFC 5952) | yes | URL state: `ip`. |
 | `mime-types` | `mime-types/MimeTypesTool.tsx` | `mime.ts`: `MIME_TYPES`, `detect`, `search` | yes | Reads only the first 32 KB of a file. |
 | `json-to-zod` | `json-to-zod/JsonToZodTool.tsx` | `zod.ts`: `jsonToZod` | yes | |
+| `seo-meta` | `seo-meta/SeoMetaTool.tsx` | `seo-meta.ts`: `buildMetaTags`, `buildRobotsTxt`, `buildSitemapXml` | yes | Three modes via Segmented. Sitemap skips non-absolute URLs and XML-escapes locs. Social preview left for a follow-up (#84). |
 
 `curlSecurity.ts` exports: types `HeaderParam`, `SavedRequest`, `HistoryItem`, `SessionAuthData`; `isSensitiveHeader`, `sanitizeHeaders`, `hasAuthCredentials`, `sanitizeSavedRequest`, `sanitizeHistoryItem`, `saveSessionAuth`, `getSessionAuth`, `clearSessionAuth`, `scrubStorageAuth`.
 

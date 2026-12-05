@@ -4,7 +4,7 @@
 
 Every link and how-to is in [RESOURCES-AND-GUIDE.md](RESOURCES-AND-GUIDE.md).
 
-**42 free tools that run entirely in your browser, for developers and everyone else. Nothing you paste or open is uploaded.**
+**41 free tools that run entirely in your browser, for developers and everyone else. Nothing you paste or open is uploaded.**
 
 An open-source alternative to upload-first sites like iLovePDF, TinyPNG, jwt.io and online converters. Use it online, or run your own copy with one command:
 

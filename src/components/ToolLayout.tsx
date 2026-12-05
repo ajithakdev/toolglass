@@ -8,6 +8,7 @@ import { useToolStats } from '../hooks/useToolStats';
 import { currentUrl } from '../hooks/useUrlState';
 import { EASE_OUT } from '../lib/motion';
 import { CATEGORIES } from '../tools/catalog';
+import { guideFaq, guides } from '../tools/guides';
 import { toolBySlug, toolsInCategory } from '../tools/registry';
 import { GlassCard } from './ui/GlassCard';
 
@@ -16,6 +17,31 @@ function IconButton({ label, pressed, onClick, children }: { label: string; pres
     <button type="button" className="nav-btn" aria-label={label} title={label} aria-pressed={pressed} onClick={onClick} style={{ color: pressed ? 'var(--accent)' : undefined }}>
       {children}
     </button>
+  );
+}
+
+/** How-to steps and common questions under the tool, so each page explains itself to people and search engines. */
+function ToolGuideSection({ slug, title }: { slug: string; title: string }) {
+  const steps = guides[slug]?.steps ?? [];
+  const faq = guideFaq(slug, title);
+  return (
+    <section className="tool-guide" aria-labelledby="guide-h">
+      {steps.length > 0 && (
+        <>
+          <h2 id="guide-h">How to use {title}</h2>
+          <ol>
+            {steps.map((s) => <li key={s}>{s}</li>)}
+          </ol>
+        </>
+      )}
+      <h2 id={steps.length ? undefined : 'guide-h'}>Questions</h2>
+      {faq.map(({ q, a }) => (
+        <div key={q}>
+          <h3>{q}</h3>
+          <p>{a}</p>
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -101,6 +127,8 @@ export function ToolLayout({ children }: { children: ReactNode }) {
             You've used this tool {count} {count === 1 ? 'time' : 'times'}, counted on this device only.
           </p>
         )}
+
+        <ToolGuideSection slug={tool.slug} title={tool.title} />
       </div>
 
       <aside className="tool-aside" aria-label="About this tool">

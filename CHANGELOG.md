@@ -4,6 +4,9 @@ All notable changes to Toolglass. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Added
+- Every tool page now has a short "How to use" (3 steps) and a Questions section, including whether your file is uploaded (it is not) and whether the tool works offline.
+
 ## [1.3.0] - 2026-11-10
 
 ### Added

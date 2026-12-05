@@ -53,7 +53,7 @@ Positioning to use everywhere: **"Open-source tools that never upload your files
 - [x] Create `docs/SEO.md` from the template (2026-11-10).
 - [x] Fix page titles (2026-11-10): now "Image Compressor: free online, no upload | Toolglass", and the home title is "Toolglass: free online tools that never upload your files".
 - [x] Fix duplicated description text (2026-11-10). Descriptions now also end with "A private alternative to <the site it replaces>", and a test blocks dashes and repeats.
-- [ ] Give every tool page a short "How to use" and "Is my file uploaded? No" section in plain words. That's what ranks for long-tail searches and what people want to read.
+- [x] Give every tool page a short "How to use" and "Is my file uploaded? No" section in plain words. That's what ranks for long-tail searches and what people want to read.
 - [ ] One Open Graph image per tool (generated at build time), so shared links show a proper card.
 - [x] **Docker image** (2026-11-10, #211, shipped in v1.3.0): `docker run -p 8080:8080 ghcr.io/ajithakdev/toolglass`, amd64 and arm64, public on GHCR, Compose example in the README. Sub-path hosting (BASE_PATH) left for later. This is the entry ticket to r/selfhosted and awesome-selfhosted.
 - [ ] README top: one GIF (compress an image with DevTools open, 0 requests), the "replaces iLovePDF / TinyPNG / online converters" line, the live link, the Docker line. Most visitors decide in the first screen.

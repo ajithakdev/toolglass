@@ -1240,6 +1240,38 @@ select:focus-visible {
   line-height: 1.5;
   color: var(--ink-soft);
 }
+.tool-guide {
+  margin-top: var(--s-5);
+  max-width: var(--measure);
+  font-size: var(--t-sm);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.tool-guide h2 {
+  margin: var(--s-5) 0 var(--s-2);
+  font-size: var(--t-lg);
+  font-weight: 650;
+  color: var(--ink);
+}
+.tool-guide h2:first-child {
+  margin-top: 0;
+}
+.tool-guide h3 {
+  margin: var(--s-3) 0 var(--s-1);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+.tool-guide ol {
+  margin: 0;
+  padding-left: 1.4em;
+}
+.tool-guide li + li {
+  margin-top: var(--s-1);
+}
+.tool-guide p {
+  margin: 0;
+}
 .related-list {
   list-style: none;
   margin: 0;

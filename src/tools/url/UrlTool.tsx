@@ -1,28 +1,15 @@
-import { useState, useEffect } from 'react';
 import { Button } from '../../components/ui/Button';
 import { Field, TextArea, Toggle } from '../../components/ui/Field';
 import { Output } from '../../components/ui/Output';
 import { ToolLayout } from '../../components/ToolLayout';
 import { useUrlState } from '../../hooks/useUrlState';
+import { convertUrl } from './url';
 
 export default function UrlTool() {
   const [mode, setMode] = useUrlState<'encode' | 'decode'>('mode', 'encode', v => v as 'encode' | 'decode', v => v);
   const [input, setInput] = useUrlState('input', 'Hello, world!', v => v, v => v);
   const [batch, setBatch] = useUrlState('batch', false, (v) => v === '1', (v) => (v ? '1' : '0'));
-  const [out, setOut] = useState('');
-
-  useEffect(() => {
-    const convert = (s: string) => {
-      try {
-        return mode === 'encode' ? encodeURIComponent(s) : decodeURIComponent(s);
-      } catch (e) {
-        return `Error: ${(e as Error).message}`;
-      }
-    };
-    if (!input) setOut('');
-    else if (batch) setOut(input.split(/\r?\n/).map((line) => (line ? convert(line) : '')).join('\n'));
-    else setOut(convert(input));
-  }, [input, mode, batch]);
+  const out = convertUrl(input, mode, batch);
 
   return (
     <ToolLayout>

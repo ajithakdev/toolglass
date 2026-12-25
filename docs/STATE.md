@@ -1,6 +1,6 @@
 # Toolglass working state
 
-Last updated: 2026-11-10, on `main` at `a2bd9e2` (v1.2.0 released and live).
+Last updated: 2026-12-25 on `test/url-conversions`. URL conversion and batch tests are ready for review. The other tools in #151 remain separate tasks.
 
 Update this file at the end of each work session. Keep it short. Delete entries once they are done and merged.
 

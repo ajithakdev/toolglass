@@ -1,6 +1,6 @@
 # Toolglass code map
 
-Mapped at commit: `e3077a3` (Docker files added on `feat/docker`, 2026-11-10). Before that: `a2bd9e2` (v1.2.0 release, 2026-11-10; v1.2 files were mapped on the branch). Earlier note: `511327b` plus branch `test/138-timestamp-json-to-ts` (2026-10-26). Sections not touched by that branch were last checked at `6811fb6`. Timestamp and JSON-to-TS sections updated at `41d6999` (#196, 2026-10-31).
+Mapped at commit: `9b56c6a` plus the URL tool changes in `test/url-conversions`. Other sections last mapped at `e3077a3` (Docker files added on `feat/docker`, 2026-11-10). Before that: `a2bd9e2` (v1.2.0 release, 2026-11-10; v1.2 files were mapped on the branch). Earlier note: `511327b` plus branch `test/138-timestamp-json-to-ts` (2026-10-26). Sections not touched by that branch were last checked at `6811fb6`. Timestamp and JSON-to-TS sections updated at `41d6999` (#196, 2026-10-31).
 
 Check for drift before trusting this file: `git diff --stat c7cd085..HEAD -- src`
 
@@ -127,7 +127,7 @@ Catalog: `catalog.ts` exports `CategoryId`, `Audience`, `CATEGORIES`, `AUDIENCES
 | `timestamp` | `timestamp/TimestampTool.tsx` (1012) | `timestamp.ts` (167): `isoWithOffset`, `rfc2822`, cron, `parseSmartDate`, `getDurationDescription`, `OFFSET_REGEX`, `applyOffset` | yes | Multi-mode. URL state: `mode`, `batch`, `cron`, `diffMode`, `d1`, `d2`, `db`, `do`. History in localStorage. `getRelativeTime` and `formatLocal` stay in the component. Section map below. |
 | `json` | `json/JsonTool.tsx` (108) | `json/json.ts`: `errorLocation`, `validateSchema` (common JSON Schema keywords, no `$ref`) | yes | Format, minify, error line/column, schema validation. |
 | `jwt-decode` | `jwt-decode/JwtDecodeTool.tsx` (75) | inline | no | |
-| `url` | `url/UrlTool.tsx` (64) | inline | no | URL state: `mode`, `input`, `batch` (line-by-line). |
+| `url` | `url/UrlTool.tsx` | `url/url.ts` exports `convertUrl` for single and batch conversion | yes | URL state: `mode`, `input`, `batch` (line-by-line). |
 | `color` | `color/ColorTool.tsx` (222) | inline | no | Hex, RGB, HSL. |
 | `regex` | `regex/RegexTool.tsx` (165) | inline | no | |
 | `json-to-ts` | `json-to-ts/JsonToTsTool.tsx` (58) | `jsonToTs.ts` (80): `toPascalCase`, `inferType`, `jsonToTs` | yes | |

@@ -4,6 +4,11 @@ All notable changes to Toolglass. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [1.4.1] - 2027-01-02
+
+### Fixed
+- Updated DOMPurify, which cleans the Markdown preview, to 3.5.0 for two security advisories. Toolglass does not use the option they affect.
+
 ## [1.4.0] - 2027-01-02
 
 ### Added

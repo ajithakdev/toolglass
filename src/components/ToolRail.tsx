@@ -85,7 +85,7 @@ export function ToolRail() {
       if (!next.delete(id)) next.add(id);
       return next;
     });
-    if (pathname === '/tools') document.getElementById(`cat-${id}`)?.scrollIntoView({ block: 'start' });
+    if (pathname.replace(/\/$/, '') === '/tools') document.getElementById(`cat-${id}`)?.scrollIntoView({ block: 'start' });
   };
 
   const list = (items: ToolMeta[]) => (
@@ -106,7 +106,7 @@ export function ToolRail() {
     );
 
   return (
-    <div ref={slot} style={{ alignSelf: 'stretch', flexShrink: 0, contain: 'size', width: collapsed ? 56 : 240 }}>
+    <div ref={slot} className="rail-slot" style={{ alignSelf: 'stretch', flexShrink: 0, contain: 'size', width: collapsed ? 56 : 240 }}>
     <nav
       ref={panel}
       aria-label="Tools"

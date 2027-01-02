@@ -80,7 +80,8 @@ export function ToolsHub() {
   const [audience, setAudience] = useUrlState('for', 'all', id, id);
   const [category, setCategory] = useUrlState('cat', 'all', id, id);
   const desktop = useMediaQuery('(min-width: 1024px)');
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
+  const landed = key === 'default';
 
   const filtered = useMemo(() => {
     const byAudience = audience === 'all' ? tools : tools.filter((t) => t.audience.includes(audience as Audience));
@@ -113,7 +114,7 @@ export function ToolsHub() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--s-3)', alignItems: 'center', justifyContent: 'space-between' }}>
           {/* The sidebar covers categories on desktop; chips stay only to clear a ?cat= filter */}
           {(!desktop || category !== 'all') && (
-          <div className="rail" role="group" aria-label="Category">
+          <div className="rail hub-cats" role="group" aria-label="Category">
             <Chip active={category === 'all'} onClick={() => setCategory('all')}>All categories</Chip>
             {categoryOptions.map((c) => (
               <Chip key={c.id} active={category === c.id} onClick={() => setCategory(c.id)}>
@@ -135,7 +136,7 @@ export function ToolsHub() {
         </>
       )}
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={!landed}>
         {filtered.length === 0 ? (
           <m.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="glass" style={{ padding: 'var(--s-7) var(--s-5)', textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 'var(--s-3)', alignItems: 'center' }}>
             <p style={{ margin: 0, fontSize: 'var(--t-lg)', fontWeight: 600 }}>No tool matches that yet.</p>
@@ -153,7 +154,7 @@ export function ToolsHub() {
             ))}
           </m.section>
         ) : (
-          <m.div key={`g-${category}-${audience}`} initial="hidden" animate="show" variants={stagger(0.06)} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s-6)' }}>
+          <m.div key={`g-${category}-${audience}`} initial={landed ? false : 'hidden'} animate="show" variants={stagger(0.06)} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s-6)' }}>
             {groups.map((g) => (
               <m.section key={g.id} variants={fadeUp} aria-labelledby={`cat-${g.id}`} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s-4)' }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--s-3)', flexWrap: 'wrap' }}>

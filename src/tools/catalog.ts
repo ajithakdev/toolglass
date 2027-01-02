@@ -37,6 +37,8 @@ export const AUDIENCES: { id: Audience; name: string }[] = [
 export interface ToolInfo {
   slug: string;
   title: string;
+  /** Page title for search results when `title` alone does not say what the tool is. */
+  seoTitle?: string;
   short: string;
   description: string;
   category: CategoryId;
@@ -73,6 +75,7 @@ export const catalog: ToolInfo[] = [
   {
     slug: 'uuid',
     title: 'UUID',
+    seoTitle: 'UUID Generator',
     short: 'v4 and v7 UUIDs',
     description: 'Generate random v4 or time-sorted v7 UUIDs in bulk, and inspect any UUID.',
     category: 'developers',
@@ -83,6 +86,7 @@ export const catalog: ToolInfo[] = [
   {
     slug: 'objectid',
     title: 'Mongo ObjectId',
+    seoTitle: 'MongoDB ObjectId Generator',
     short: '24-char BSON ids',
     description: 'Generate MongoDB ObjectIds (timestamp, machine and counter).',
     category: 'developers',
@@ -92,6 +96,7 @@ export const catalog: ToolInfo[] = [
   {
     slug: 'nanoid',
     title: 'NanoID',
+    seoTitle: 'NanoID Generator',
     short: 'URL-safe small ids',
     description: 'Compact, URL-safe, unique string IDs with custom alphabet/length.',
     category: 'developers',
@@ -111,6 +116,7 @@ export const catalog: ToolInfo[] = [
   {
     slug: 'base64',
     title: 'Base64',
+    seoTitle: 'Base64 Encoder and Decoder',
     short: 'Encode & decode',
     description: 'Unicode-safe Base64 encoding and decoding.',
     category: 'developers',
@@ -122,6 +128,7 @@ export const catalog: ToolInfo[] = [
     slug: 'timestamp',
     wide: true,
     title: 'Timestamp',
+    seoTitle: 'Unix Timestamp Converter',
     short: 'Unix ⇄ human time',
     description: 'Convert between Unix timestamps and human-readable dates.',
     category: 'time',
@@ -153,6 +160,7 @@ export const catalog: ToolInfo[] = [
   {
     slug: 'url',
     title: 'URL Encoder',
+    seoTitle: 'URL Encoder and Decoder',
     short: 'Encode & decode',
     description: 'Safely encode or decode URL components (encodeURIComponent).',
     category: 'developers',
@@ -185,6 +193,7 @@ export const catalog: ToolInfo[] = [
     slug: 'json-to-ts',
     wide: true,
     title: 'JSON to TS',
+    seoTitle: 'JSON to TypeScript Converter',
     short: 'JSON to TypeScript',
     description: 'Convert JSON objects into TypeScript interfaces or types automatically.',
     category: 'developers',
@@ -268,6 +277,7 @@ export const catalog: ToolInfo[] = [
   {
     slug: 'notepad',
     title: 'Notepad',
+    seoTitle: 'Online Notepad',
     short: 'Quick notes that save themselves',
     description: 'A plain notepad that saves in your browser as you type. Download as .txt any time.',
     category: 'text',
@@ -340,6 +350,7 @@ export const catalog: ToolInfo[] = [
     slug: 'csv-json',
     wide: true,
     title: 'CSV ⇄ JSON ⇄ SQL',
+    seoTitle: 'CSV, JSON and SQL Converter',
     short: 'Convert tables between formats',
     description: 'Convert CSV to JSON and back, or turn CSV or JSON into a SQL INSERT statement. Handles quoted fields and auto-detects the delimiter.',
     category: 'developers',
@@ -351,6 +362,7 @@ export const catalog: ToolInfo[] = [
     slug: 'yaml-toml',
     wide: true,
     title: 'YAML ⇄ TOML ⇄ JSON',
+    seoTitle: 'YAML, TOML and JSON Converter',
     short: 'Convert config formats',
     description: 'Convert config files between YAML, TOML, and JSON, with clear error messages.',
     category: 'developers',
@@ -394,6 +406,7 @@ export const catalog: ToolInfo[] = [
     slug: 'html-entities',
     wide: true,
     title: 'HTML Entities',
+    seoTitle: 'HTML Entity Encoder and Decoder',
     short: 'Encode and decode entities',
     description: 'Escape text for HTML with named, decimal, or hex entities, or decode any entity back to text.',
     category: 'developers',
@@ -443,6 +456,7 @@ export const catalog: ToolInfo[] = [
     slug: 'mime-types',
     wide: true,
     title: 'MIME Types',
+    seoTitle: 'MIME Type Lookup',
     short: 'Look up types and file signatures',
     description: 'Search MIME types by extension or name, and check what a file really is from its magic bytes.',
     category: 'developers',

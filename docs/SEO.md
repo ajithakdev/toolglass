@@ -5,9 +5,11 @@ How search and link previews work on `toolglass.ajithakdev.com`, what to set up 
 ## How the site handles SEO
 
 - `src/seo.ts` holds the title and description for every page: home, `/tools/`, `/about`, and one per tool built from `src/tools/catalog.ts`.
-  - Tool titles read `<Tool>: free online, no upload | Toolglass`.
+  - Tool titles read `<Tool>: free online, no upload | Toolglass`, where `<Tool>` is `seoTitle` from the catalog if set (for names like "UUID" or "Base64"), else `title`.
   - Tool descriptions are the catalog description, then "Runs in your browser, nothing is uploaded." (skipped when the description already says it), then "A private alternative to <replaces>." when the tool has a `replaces` field.
-- The `seoPages` plugin in `vite.config.ts` writes one HTML file per page after the build (`tools/<slug>.html`), so crawlers get the right title, description, Open Graph tags and canonical URL without running JavaScript. It also writes `404.html` (with `noindex`) and `sitemap.xml`.
+- The `seoPages` plugin in `vite.config.ts` writes one HTML file per page after the build (`tools/<slug>.html`), so crawlers get the right title, description, Open Graph tags and canonical URL without running JavaScript. It also writes `404.html` (with `noindex`), `shell.html` (the empty app, used by the service worker) and `sitemap.xml`.
+- Each page's `<div id="root">` holds what the app renders for that route (`src/prerender.tsx`): header, heading, description, how-to, FAQ and links. Tool pages show a placeholder instead of the tool, whose fields depend on the visitor. React replaces it on start (no hydration), once the route's code has loaded.
+- Related tools (`relatedTools` in `registry.tsx`) rotate through each category, so every tool is linked from at least one other page. Link to `/tools/` with the slash; `/tools` redirects.
 - `applyMetaToDocument` updates the same tags after in-app navigation.
 - `index.html` holds the default tags, one JSON-LD block, and `og-image.png` (shared by every page for now).
 - `public/robots.txt` allows everything and points to the sitemap.
@@ -38,7 +40,7 @@ A patch release needs only "Every release". A release that adds, removes or rena
 
 ### New, removed or renamed tool
 
-- [ ] New tool: give it a `replaces` value in `catalog.ts` (the site or app people use today). Nothing else is needed for SEO: the page, sitemap entry and meta come from the catalog.
+- [ ] New tool: give it a `replaces` value in `catalog.ts` (the site or app people use today), and a `seoTitle` if the title alone does not say what it does. Nothing else is needed for SEO: the page, sitemap entry and meta come from the catalog.
 - [ ] Removed or renamed slug: GitHub Pages has no redirects. Keep the old slug working by leaving an alias route, or accept the 404 only if nobody linked to it.
 - [ ] Resubmit the sitemap in Search Console and "Request indexing" on the new page. Google does not read IndexNow.
 - [ ] Link preview: paste the URL into https://www.opengraph.xyz/ and check the title and image.
@@ -56,6 +58,5 @@ Ten minutes in Search Console:
 ## Ideas not done yet
 
 - One Open Graph image per tool, generated at build time.
-- A short "How to use" and "Is my file uploaded?" section on each tool page.
 - "Alternative to iLovePDF / TinyPNG / Smallpdf" comparison pages.
 - IndexNow ping after each deploy (Bing and others), like the portfolio does.

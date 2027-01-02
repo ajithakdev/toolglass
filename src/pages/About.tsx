@@ -1,7 +1,7 @@
 import { m } from 'framer-motion';
 import { Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { PrivacyMeter } from '../components/PrivacyMeter';
 import { Kbd } from '../components/Shell';
 import { Button } from '../components/ui/Button';
@@ -71,6 +71,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 }
 
 export function About() {
+  const landed = useLocation().key === 'default';
   const toast = useToast();
   const active = useActiveSection();
   const requests = useThirdPartyCount();
@@ -90,7 +91,7 @@ export function About() {
 
   return (
     <m.article
-      initial="hidden"
+      initial={landed ? false : 'hidden'}
       animate="show"
       variants={stagger(0.07)}
       className="prose about-grid"
@@ -109,7 +110,7 @@ export function About() {
             </a>
           ))}
         </nav>
-        <Link to="/tools" className="cta" style={{ alignSelf: 'flex-start' }}>
+        <Link to="/tools/" className="cta" style={{ alignSelf: 'flex-start' }}>
           Browse the tools
         </Link>
         <dl className="glance glass" aria-label="At a glance">

@@ -1,9 +1,14 @@
-import { Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { toolBySlug } from '../tools/registry';
 import { useRecentTools } from '../hooks/useRecentTools';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { NotFound } from './NotFound';
+
+// Build only, so ToolLayout stays out of the visitor's entry chunk
+const PrerenderLayout = import.meta.env.SSR
+  ? lazy(() => import('../components/ToolLayout').then((m) => ({ default: m.ToolLayout })))
+  : null;
 
 /* ── Loading skeleton, shown only if the tool takes a moment to load ── */
 function Loader() {
@@ -42,6 +47,16 @@ export function ToolPage() {
 
   if (!tool) {
     return <NotFound attemptedSlug={slug} isToolNotFound={true} />;
+  }
+
+  // The prerendered page has the layout and text but not the tool itself, whose fields depend on the
+  // visitor (random ids, the time, the browser). The tall placeholder keeps what follows off screen.
+  if (PrerenderLayout) {
+    return (
+      <PrerenderLayout>
+        <p className="tool-pending">Loading the tool. It needs JavaScript.</p>
+      </PrerenderLayout>
+    );
   }
 
   const { Component } = tool;

@@ -45,6 +45,6 @@ export function createListStore(key: string, max = Infinity) {
   return {
     get: () => items,
     set,
-    use: () => useSyncExternalStore(subscribe, () => items),
+    use: () => useSyncExternalStore(subscribe, () => items, () => items),
   };
 }

@@ -1,5 +1,5 @@
 import { LazyMotion, MotionConfig } from 'framer-motion';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { CommandPalette } from './components/CommandPalette';
 import { Shell } from './components/Shell';
@@ -7,13 +7,14 @@ import { ToolsLayout } from './components/ToolsLayout';
 import { Home } from './pages/Home';
 import { ToolPage } from './pages/ToolPage';
 import { ToastProvider } from './components/ui/Toast';
+import { about, hub } from './lib/routes';
 import { applyMetaToDocument, HOME, pageForPath } from './seo';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { NotFound } from './pages/NotFound';
 
 // Home, ToolPage and NotFound (used by ToolPage) stay in the entry chunk: they are where visitors land
-const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })));
-const ToolsHub = lazy(() => import('./pages/ToolsHub').then((m) => ({ default: m.ToolsHub })));
+const About = about.Component;
+const ToolsHub = hub.Component;
 
 function Page({ children }: { children: React.ReactNode }) {
   return (

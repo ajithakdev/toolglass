@@ -20,7 +20,7 @@ export function HeroSearch() {
 
   const go = (slug?: string) => {
     if (slug) navigate(`/tools/${slug}`);
-    else navigate(`/tools?q=${encodeURIComponent(q.trim())}`);
+    else navigate(`/tools/?q=${encodeURIComponent(q.trim())}`);
   };
 
   return (
@@ -65,7 +65,7 @@ export function HeroSearch() {
         />
         <button
           type="button"
-          onClick={() => (q.trim() ? go(results[active]?.slug) : navigate('/tools'))}
+          onClick={() => (q.trim() ? go(results[active]?.slug) : navigate('/tools/'))}
           aria-label={q.trim() ? 'Open result' : 'Browse all tools'}
           style={{
             height: 46,

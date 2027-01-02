@@ -1,6 +1,6 @@
 # Toolglass code map
 
-Mapped at commit: `e3077a3` (Docker files added on `feat/docker`, 2026-11-10). Before that: `a2bd9e2` (v1.2.0 release, 2026-11-10; v1.2 files were mapped on the branch). Earlier note: `511327b` plus branch `test/138-timestamp-json-to-ts` (2026-10-26). Sections not touched by that branch were last checked at `6811fb6`. Timestamp and JSON-to-TS sections updated at `41d6999` (#196, 2026-10-31).
+Mapped at commit: `9b56c6a` plus `feat/tool-guides` (guides.ts, 2026-12-05). Before that: `e3077a3` (Docker files added on `feat/docker`, 2026-11-10). Before that: `a2bd9e2` (v1.2.0 release, 2026-11-10; v1.2 files were mapped on the branch). Earlier note: `511327b` plus branch `test/138-timestamp-json-to-ts` (2026-10-26). Sections not touched by that branch were last checked at `6811fb6`. Timestamp and JSON-to-TS sections updated at `41d6999` (#196, 2026-10-31).
 
 Check for drift before trusting this file: `git diff --stat c7cd085..HEAD -- src`
 
@@ -11,6 +11,7 @@ Numbers in parentheses are line counts. Use them to judge read cost.
 ```
 index.html
   src/main.tsx (17)            legacy /#/ redirect, StrictMode > BrowserRouter > App
+    (built pages carry prerendered HTML in #root, from src/prerender.tsx; main.tsx replaces it)
     src/App.tsx                MotionConfig > ToastProvider > Shell (header, main, footer) > ErrorBoundary > Routes
       /                        pages/Home.tsx
       /tools                   components/ToolsLayout.tsx (layout route: ToolRail + Suspense > Outlet)
@@ -33,7 +34,7 @@ index.html
 | File | Notes |
 |---|---|
 | `package.json` | Scripts: dev, build, preview, lint, test, test:coverage. `"type": "module"`. Deploys only through CI. |
-| `vite.config.ts` | `base: '/'`. PWA plugin (autoUpdate, precaches woff2). `seoPages` plugin writes per-page HTML, `404.html`, and `sitemap.xml` from `src/seo.ts` after build. Vitest config: jsdom, globals, `src/**/*.test.{ts,tsx}`. |
+| `vite.config.ts` | `base: '/'`. PWA plugin (autoUpdate, precaches woff2). `seoPages` plugin writes per-page HTML (meta from `src/seo.ts`, body from `src/prerender.tsx` through a Vite SSR server), `shell.html` (service worker fallback; tool pages are not precached), `404.html`, and `sitemap.xml` after build. Code rendered there must not touch `window` or `document` during render or at import. Vitest config: jsdom, globals, `src/**/*.test.{ts,tsx}`. |
 | `tsconfig.json` | strict, noUnusedLocals, noUnusedParameters, `include: ["src"]`. |
 | `eslint.config.js` (26) | Flat config. Several `react-hooks/*` rules turned off (set-state-in-effect, purity, refs, error-boundaries, set-state-in-render). |
 | `index.html` | Content-Security-Policy meta, meta, OG tags, JSON-LD, pre-paint theme script. Fonts are self-hosted Geist and Geist Mono (see `index.css`). |
@@ -51,7 +52,9 @@ index.html
 | File | Exports | Notes |
 |---|---|---|
 | `App.tsx` | `default App` | Meta effect on navigation, Ctrl/Cmd+K handler, routes (`/`, `/tools` layout with index and `:slug` children, `/about`, `*`). `MotionConfig reducedMotion="user"`. |
-| `main.tsx` (17) | none | Mount point. Redirects legacy hash URLs. |
+| `main.tsx` | none | Mount point. Redirects legacy hash URLs, waits for the route's code, then replaces the prerendered HTML in one commit (`flushSync`). |
+| `prerender.tsx` | `render(path)` | Build only: the app as an HTML string. `ToolPage` renders `ToolLayout` with a placeholder there. Has a test. |
+| `lib/routes.ts`, `lib/preloadableLazy.ts` | `preloadRoute`, `preloadableLazy` | Lazy components that render without suspending once preloaded. |
 | `seo.ts` | `SITE_URL`, `HOME`, `toolPage`, `allPages`, `applyMeta`, `applyMetaToDocument`, `sitemapXml` | Page-meta helpers. `applyMeta` rewrites HTML at build time; `applyMetaToDocument` updates title, description, social tags, and canonical on client-side navigation (App effect). Has a test. |
 | `index.css` | none | Design tokens (canvas, ink, one accent, status, 3 glass surfaces, 3 elevations, type scale, 4px space scale, radii, motion), dark overrides, legacy aliases for old token names, base styles, ambient light (`body::before`) and grain (`body::after`), focus, scrollbars, `.glass`, `.container` (max `--container-max`, 1200px, 1440px on /tools via `Shell`), `.rail-item`, `.status-dot` (pulsing live dot, color via `--dot`), `.lift`, shell classes (`.nav-link`, `.nav-btn`, `.hide-sm`, `.skip-link`). |
 | `lib/cn.ts` (3) | `cn(...parts)` | Joins truthy class names. |
@@ -86,7 +89,7 @@ index.html
 | `ToolRail.tsx` | `ToolRail`. Desktop sidebar (240px, 56px collapsed; the scroll is on an inner `.rail-scroll` list inside the rounded panel; categories A to Z via `toolsInCategory`, Recent capped at 5; state in `toolglass_rail_collapsed`): filter via `searchTools`, Favorites, Recent, collapsible categories. Category click also scrolls to `#cat-<id>` on `/tools`. Hover/focus preloads a tool's chunk. The panel is pinned: `sticky` under the header, height `100dvh` minus a 16px gap top and bottom, inside a `contain: size` slot that stretches to the content column; a scroll listener sets `max-height` only while the footer scrolls into view, so it never overlaps it. Scrollbar styling (thin thumb, no arrow buttons) is `.rail-scroll::-webkit-scrollbar*` in `index.css`; the standard `scrollbar-width` is Firefox-only (`@supports not selector(::-webkit-scrollbar)`) because Chromium 121+ would otherwise ignore the webkit rules. Has a test. |
 | `Logo.tsx` | Two-pane glass mark; mirrors `public/favicon.svg`. |
 | `PrivacyMeter.tsx` | Live count of requests to other origins via `PerformanceObserver` (Resource Timing), with a pulsing `.status-dot`. |
-| `ToolLayout.tsx` | Wraps every tool. Takes only `children`. Compact header (breadcrumb, icon, title, Favorite and Share, description), the tool in one `.tool-body` surface, and a side `aside` (privacy card with the API Tester's own wording, then "More <category> tools" A to Z). Layout is the `.tool-page` grid in `index.css`: from 1280px a 860px main column plus a sticky 280px aside, or full width with the aside below for `wide: true` tools; under 1280px the aside sits under the tool. Nested `.glass` inside `.tool-body` renders flat. Backspace outside a text field navigates to `/tools`. |
+| `ToolLayout.tsx` | Wraps every tool. Takes only `children`. Compact header (breadcrumb, icon, title, Favorite and Share, description), the tool in one `.tool-body` surface, and a side `aside` (privacy card with the API Tester's own wording, then 8 related tools from `relatedTools`: the next ones in the category, padded from other categories). Layout is the `.tool-page` grid in `index.css`: from 1280px a 860px main column plus a sticky 280px aside, or full width with the aside below for `wide: true` tools; under 1280px the aside sits under the tool. Nested `.glass` inside `.tool-body` renders flat. Backspace outside a text field navigates to `/tools`. |
 | `CommandPalette.tsx` (463) | Props `open`, `onClose`. Filters `tools` from registry. Arrow keys, Enter, Escape. |
 | `ErrorBoundary.tsx` (344) | Class component. Optional prop `toolTitle`. Has a test. |
 | `ui/Button.tsx` | `variant`: primary, ghost, soft. `size`: sm, md (34px), lg. `full`. Class `btn` raises the height to 40px under 640px. |
@@ -111,7 +114,7 @@ index.html
 
 ### src/tools
 
-Catalog: `catalog.ts` exports `CategoryId`, `Audience`, `CATEGORIES`, `AUDIENCES`, `ToolInfo`, `catalog`. Registry: `registry.tsx` exports `ToolMeta` (ToolInfo + `icon`, `Component`, `preload`), `tools`, `toolBySlug`, `preloadTool`, `preloadWhenIdle`. `registry.test.ts` checks slugs, metadata, and that every catalog entry has visuals.
+Catalog: `catalog.ts` exports `CategoryId`, `Audience`, `CATEGORIES`, `AUDIENCES`, `ToolInfo`, `catalog`. Registry: `registry.tsx` exports `ToolMeta` (ToolInfo + `icon`, `Component`, `preload`), `tools`, `toolBySlug`, `preloadTool`, `preloadWhenIdle`. `registry.test.ts` checks slugs, metadata, and that every catalog entry has visuals. `guides.ts` exports `guides` (3 how-to steps per slug) and `guideFaq(slug, title)` (tool questions plus the shared upload and offline answers); `ToolLayout` renders them under every tool. `guides.test.ts` fails if a catalog slug has no guide, a guide has other than 3 steps, or the text has an em or en dash.
 
 17 tools. Slug is the route and the registry key. Folder name differs from slug for one tool (`api-tester` lives in `curl-to-fetch/`).
 
@@ -169,7 +172,8 @@ Tests: 44 files, each `*.test.ts(x)` next to the code it tests. Find them with `
 2. Put pure logic in `src/tools/<slug>/<slug>.ts` and test it in `<slug>.test.ts`.
 3. Add an entry to `catalog` in `src/tools/catalog.ts` (category, audience, keywords, and `replaces` if it saves people an app, extension, or site).
 4. Add the same slug to `visuals` in `src/tools/registry.tsx` (icon from `lucide-react`, `size={22} strokeWidth={1.5} color="var(--ink)"`).
-5. The page HTML, sitemap entry, and landing placement follow from the catalog. Update the tool table in `README.md` and the tool rows in this file by hand.
+5. Add a guide for the slug in `src/tools/guides.ts` (3 steps, optional FAQ); `guides.test.ts` fails without it.
+6. The page HTML, sitemap entry, and landing placement follow from the catalog. Update the tool table in `README.md` and the tool rows in this file by hand.
 
 ## Conventions
 

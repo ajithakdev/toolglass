@@ -4,6 +4,17 @@ All notable changes to Toolglass. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Added
+- Every tool page now has a short "How to use" (3 steps) and a Questions section, including whether your file is uploaded (it is not) and whether the tool works offline.
+- Every page's HTML now holds its heading, text and links before any script runs (the tool itself still needs JavaScript), so search engines and slow connections see real content.
+
+### Changed
+- Every tool is now listed under "related tools" on at least one other tool page.
+- Search result titles say what a tool does where its name alone did not, for example "UUID Generator" and "Unix Timestamp Converter".
+
+### Fixed
+- Text no longer re-wraps when the fonts arrive, and links to the tool list no longer go through a redirect.
+
 ## [1.3.0] - 2026-11-10
 
 ### Added

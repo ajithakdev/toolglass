@@ -1,14 +1,15 @@
 import { m } from 'framer-motion';
 import { Check, ChevronRight, Link2, ShieldCheck, Star } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useClipboard } from '../hooks/useClipboard';
 import { useFavorites } from '../hooks/useFavorites';
 import { useToolStats } from '../hooks/useToolStats';
 import { currentUrl } from '../hooks/useUrlState';
 import { EASE_OUT } from '../lib/motion';
 import { CATEGORIES } from '../tools/catalog';
-import { toolBySlug, toolsInCategory } from '../tools/registry';
+import { guideFaq, guides } from '../tools/guides';
+import { relatedTools, toolBySlug } from '../tools/registry';
 import { GlassCard } from './ui/GlassCard';
 
 function IconButton({ label, pressed, onClick, children }: { label: string; pressed?: boolean; onClick: () => void; children: ReactNode }) {
@@ -19,9 +20,36 @@ function IconButton({ label, pressed, onClick, children }: { label: string; pres
   );
 }
 
+/** How-to steps and common questions under the tool, so each page explains itself to people and search engines. */
+function ToolGuideSection({ slug, title }: { slug: string; title: string }) {
+  const steps = guides[slug]?.steps ?? [];
+  const faq = guideFaq(slug, title);
+  return (
+    <section className="tool-guide" aria-labelledby="guide-h">
+      {steps.length > 0 && (
+        <>
+          <h2 id="guide-h">How to use {title}</h2>
+          <ol>
+            {steps.map((s) => <li key={s}>{s}</li>)}
+          </ol>
+        </>
+      )}
+      <h2 id={steps.length ? undefined : 'guide-h'}>Questions</h2>
+      {faq.map(({ q, a }) => (
+        <div key={q}>
+          <h3>{q}</h3>
+          <p>{a}</p>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 /** Shell around every tool: breadcrumb, title and actions, the tool body, then related tools. */
 export function ToolLayout({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
+  // 'default' is the page the visitor landed on: it is already on screen (prerendered), so no fade-in
+  const landed = useLocation().key === 'default';
   const { slug = '' } = useParams();
   const tool = toolBySlug(slug);
   const { count, enabled } = useToolStats(slug);
@@ -36,7 +64,7 @@ export function ToolLayout({ children }: { children: ReactNode }) {
       const tag = el?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el?.isContentEditable) return;
       e.preventDefault();
-      navigate('/tools');
+      navigate('/tools/');
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -44,23 +72,24 @@ export function ToolLayout({ children }: { children: ReactNode }) {
 
   if (!tool) return null;
   const category = CATEGORIES.find((c) => c.id === tool.category);
-  const related = toolsInCategory(tool.category).filter((t) => t.slug !== tool.slug).slice(0, 8);
+  const related = relatedTools(tool.slug);
+  const sameCategory = related.every((t) => t.category === tool.category);
   const fav = isFavorite(tool.slug);
 
   return (
     <m.div
-      initial={{ opacity: 0 }}
+      initial={landed ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.28, ease: EASE_OUT }}
       className={tool.wide ? 'tool-page is-wide' : 'tool-page'}
     >
       <div className="tool-head">
         <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--t-xs)', color: 'var(--ink-mute)', flexWrap: 'wrap' }}>
-          <Link to="/tools" className="crumb">Tools</Link>
+          <Link to="/tools/" className="crumb">Tools</Link>
           <ChevronRight size={12} aria-hidden />
           {category && (
             <>
-              <Link to={`/tools?cat=${category.id}`} className="crumb">{category.name}</Link>
+              <Link to={`/tools/?cat=${category.id}`} className="crumb">{category.name}</Link>
               <ChevronRight size={12} aria-hidden />
             </>
           )}
@@ -101,6 +130,8 @@ export function ToolLayout({ children }: { children: ReactNode }) {
             You've used this tool {count} {count === 1 ? 'time' : 'times'}, counted on this device only.
           </p>
         )}
+
+        <ToolGuideSection slug={tool.slug} title={tool.title} />
       </div>
 
       <aside className="tool-aside" aria-label="About this tool">
@@ -115,7 +146,7 @@ export function ToolLayout({ children }: { children: ReactNode }) {
 
         {related.length > 0 && (
           <section aria-labelledby="related-h" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s-2)', minWidth: 0 }}>
-            <h2 id="related-h" className="section-label">More {category?.name.toLowerCase()} tools</h2>
+            <h2 id="related-h" className="section-label">{sameCategory ? `More ${category?.name.toLowerCase()} tools` : 'Related tools'}</h2>
             <ul className="related-list">
               {related.map((t) => (
                 <li key={t.slug}>

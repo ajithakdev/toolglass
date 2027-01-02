@@ -1,7 +1,7 @@
 import { interpolate, m, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { ArrowRight, Braces, Calculator, Clock, Image, Palette, QrCode, ShieldCheck, Type, FileText, type LucideIcon } from 'lucide-react';
 import { lazy, Suspense, useCallback, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { HeroSearch } from '../components/home/HeroSearch';
 import { FavoritesRail, RecentRail } from '../components/ToolRails';
 import { Logo } from '../components/Logo';
@@ -33,6 +33,7 @@ let sceneShown = false;
 
 function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const landed = useLocation().key === 'default';
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const progress = useCallback(() => scrollYProgress.get(), [scrollYProgress]);
   const [ready, setReady] = useState(sceneShown);
@@ -47,7 +48,7 @@ function Hero() {
   return (
     <section ref={ref} className="hero container" aria-labelledby="hero-h">
       <m.div style={{ y: copyY, opacity: copyOpacity, position: 'relative', zIndex: 2 }}>
-      <m.div className="hero-copy" initial="hidden" animate="show" variants={stagger(0.08, 0.1)}>
+      <m.div className="hero-copy" initial={landed ? false : 'hidden'} animate="show" variants={stagger(0.08, 0.1)}>
         <m.h1 id="hero-h" variants={fadeUp} className="hero-title">
           Every small tool, <span style={{ color: 'var(--accent)' }}>in one tab.</span>
         </m.h1>
@@ -139,7 +140,7 @@ function Categories() {
           const Icon = CATEGORY_ICONS[c.id] ?? Braces;
           return (
             <div key={c.id} className="cat-tile glass">
-              <Link to={`/tools#cat-${c.id}`} className="cat-tile-main">
+              <Link to={`/tools/#cat-${c.id}`} className="cat-tile-main">
                 <span className="clutter-icon"><Icon size={18} /></span>
                 <span style={{ display: 'flex', flexDirection: 'column' }}>
                   <span style={{ fontWeight: 600 }}>{c.name}</span>
@@ -154,7 +155,7 @@ function Categories() {
                 ))}
                 {c.items.length > 3 && (
                   <li>
-                    <Link to={`/tools#cat-${c.id}`} className="pill">+{c.items.length - 3} more</Link>
+                    <Link to={`/tools/#cat-${c.id}`} className="pill">+{c.items.length - 3} more</Link>
                   </li>
                 )}
               </ul>
@@ -185,13 +186,13 @@ const INSTEAD: { what: string; catch: string; slug: string }[] = [
 function InsteadOf() {
   return (
     <section className="container home-section" aria-labelledby="instead-h">
-      <m.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: '-10%' }} transition={{ duration: 0.3, ease: EASE_OUT }} className="board">
+      <m.div initial={import.meta.env.SSR ? false : { opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: '-10%' }} transition={{ duration: 0.3, ease: EASE_OUT }} className="board">
         <div className="board-center">
           <h2 id="instead-h" className="act-title" style={{ fontSize: 'var(--t-2xl)', maxWidth: '18ch' }}>
             Small jobs, scattered across the web. Now in one place.
           </h2>
           <p className="act-sub" style={{ margin: 0, fontSize: 'var(--t-md)' }}>These are the tools they replace.</p>
-          <Link to="/tools" className="cta">
+          <Link to="/tools/" className="cta">
             Open the tools <ArrowRight size={18} />
           </Link>
         </div>
@@ -260,7 +261,7 @@ function Ending() {
   return (
     <section className="container home-section" style={{ paddingBottom: 'var(--home-gap)' }}>
       <m.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={import.meta.env.SSR ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-15%' }}
         transition={{ duration: 0.3, ease: EASE_OUT }}
@@ -271,7 +272,7 @@ function Ending() {
         <p className="act-sub">
           Press <Kbd>{shortcut('D')}</Kbd> and the next small job is one click away.
         </p>
-        <Link to="/tools" className="cta">
+        <Link to="/tools/" className="cta">
           Open the tools <ArrowRight size={18} />
         </Link>
       </m.div>

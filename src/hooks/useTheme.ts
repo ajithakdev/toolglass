@@ -5,7 +5,7 @@ export type Theme = 'light' | 'dark';
 
 // Keep in sync with the inline script in index.html that sets the theme before first paint
 const KEY = 'toolglass-theme';
-const darkQuery = () => window.matchMedia?.('(prefers-color-scheme: dark)');
+const darkQuery = () => (typeof window === 'undefined' ? undefined : window.matchMedia?.('(prefers-color-scheme: dark)'));
 
 function readMode(): ThemeMode {
   try {
@@ -52,7 +52,7 @@ darkQuery()?.addEventListener('change', () => {
   if (state.mode === 'auto') update('auto');
 });
 // Another tab changed the setting
-window.addEventListener('storage', (e) => {
+globalThis.window?.addEventListener('storage', (e) => {
   if (e.key === KEY) update(readMode());
 });
 
@@ -64,6 +64,6 @@ const subscribe = (l: () => void) => {
 };
 
 export function useTheme() {
-  const { mode, theme } = useSyncExternalStore(subscribe, () => state);
+  const { mode, theme } = useSyncExternalStore(subscribe, () => state, () => state);
   return { mode, theme, setMode: setThemeMode };
 }

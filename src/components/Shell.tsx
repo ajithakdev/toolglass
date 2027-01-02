@@ -66,7 +66,7 @@ function InstallButton() {
 
 const NAV = [
   { to: '/', label: 'Home', end: true, hideSm: true },
-  { to: '/tools', label: 'Tools', end: false },
+  { to: '/tools/', label: 'Tools', end: false },
   { to: '/about', label: 'About', end: false },
 ];
 

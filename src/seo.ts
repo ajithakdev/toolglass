@@ -42,7 +42,7 @@ export function pageForPath(pathname: string): PageMeta | undefined {
 
 export const toolPage = (t: ToolInfo): PageMeta => ({
   path: `/tools/${t.slug}`,
-  title: `${t.title}: free online, no upload | Toolglass`,
+  title: `${t.seoTitle ?? t.title}: free online, no upload | Toolglass`,
   description: [
     t.description,
     /upload|on your device/i.test(t.description) ? '' : 'Runs in your browser, nothing is uploaded.',

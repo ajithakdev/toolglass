@@ -66,3 +66,7 @@ Refresh with `gh pr list` and `gh issue list`. Most open issues are `new tool` r
 ## Known issues
 
 See `docs/KNOWN-ISSUES.md`.
+
+## feat/tool-guides (2026-12-05)
+
+How-to steps and FAQ on every tool page, to fix the Search Console "Soft 404" on tool pages. /tools/qr went from about 726 to 1915 characters of rendered text. After the v1.4.0 release: request indexing for the tool pages in Search Console (owner).

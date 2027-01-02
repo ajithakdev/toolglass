@@ -39,13 +39,13 @@ describe('Home', () => {
     expect(tiles).toHaveLength(expected.length);
     expected.forEach((k, i) => {
       expect(tiles[i]!.textContent).toContain(`${toolsInCategory(k.id).length} tool`);
-      expect(tiles[i]!.querySelector('a')!.getAttribute('href')).toBe(`/tools#cat-${k.id}`);
+      expect(tiles[i]!.querySelector('a')!.getAttribute('href')).toBe(`/tools/#cat-${k.id}`);
       const pills = [...tiles[i]!.querySelectorAll('.pill')];
       const n = toolsInCategory(k.id).length;
       expect(pills).toHaveLength(Math.min(n, 3) + (n > 3 ? 1 : 0));
       if (n > 3) {
         expect(pills[3]!.textContent).toBe(`+${n - 3} more`);
-        expect(pills[3]!.getAttribute('href')).toBe(`/tools#cat-${k.id}`);
+        expect(pills[3]!.getAttribute('href')).toBe(`/tools/#cat-${k.id}`);
       }
     });
   });
@@ -54,7 +54,7 @@ describe('Home', () => {
     const c = render(<Home />);
     expect(c.querySelector('.proof-number .num')!.textContent).toMatch(/^\d+$/);
     expect(c.querySelectorAll('.board-tags a.tag').length).toBeGreaterThan(0);
-    expect(c.querySelector('.board-center a.cta')!.getAttribute('href')).toBe('/tools');
+    expect(c.querySelector('.board-center a.cta')!.getAttribute('href')).toBe('/tools/');
   });
 });
 

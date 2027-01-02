@@ -4,6 +4,8 @@ All notable changes to Toolglass. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [1.4.0] - 2027-01-02
+
 ### Added
 - Every tool page now has a short "How to use" (3 steps) and a Questions section, including whether your file is uploaded (it is not) and whether the tool works offline.
 - Every page's HTML now holds its heading, text and links before any script runs (the tool itself still needs JavaScript), so search engines and slow connections see real content.
